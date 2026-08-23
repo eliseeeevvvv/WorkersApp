@@ -148,7 +148,7 @@ namespace WorkersApp.ORM
         }
 
 
-        public async Task AddWorker(string name, string typeOfWork, int age, string description, string workplaceName)
+        public async Task<bool> AddWorker(string name, string typeOfWork, int age, string description, string workplaceName)
         {
             using (WorkersDb db = new WorkersDb())
             {
@@ -158,14 +158,8 @@ namespace WorkersApp.ORM
                 if (wk != null)
                 {
                     if(age < 0) {
-                         MessageBox.Show(
-                           "Возраст должен быть больше 0!", 
-                           "Ошибка валидации",             
-                           MessageBoxButton.OK,            
-                           MessageBoxImage.Error           
-                                        
-                          ); ;
-                        return ;
+                         
+                        return false ;
                     }
                     var worker = new Worker
                     {
@@ -188,8 +182,10 @@ namespace WorkersApp.ORM
 
                    
                     await db.SaveChangesAsync();
+                    return true;
                 }
             }
+            return true;
         }
         public async Task RemoveWorker(string workerName)
         {
@@ -243,7 +239,7 @@ namespace WorkersApp.ORM
                 db.SaveChanges();
             }
         }
-        public void UpdateWorker<T>(int workerId,int typeOfOperation,T information)
+        public bool UpdateWorker<T>(int workerId,int typeOfOperation,T information)
         {
             using(WorkersDb db = new WorkersDb())
             {
@@ -259,6 +255,7 @@ namespace WorkersApp.ORM
                             {
                                 worker.Name = newName;
                                 db.SaveChanges();
+                                return true;
                             }
                         }
                         break;
@@ -273,17 +270,11 @@ namespace WorkersApp.ORM
                                 {
                                     worker.Age = newAge;
                                     db.SaveChanges();
+                                    return true;
                                 }
                                 else
                                 {
-                                    MessageBox.Show(
-                           "Возраст должен быть больше 0!",
-                           "Ошибка валидации",
-                           MessageBoxButton.OK,
-                           MessageBoxImage.Error
-
-                          ); ;
-                                    return;
+                                    return false ;
                                 }
                                 
                             }
@@ -298,6 +289,7 @@ namespace WorkersApp.ORM
                             {
                                 worker.Description = newDes;
                                 db.SaveChanges();
+                                return true;
                             }
                         }
                         break;
@@ -310,11 +302,14 @@ namespace WorkersApp.ORM
                             {
                                 worker.TypeOfWork = newType;
                                 db.SaveChanges();
+                                return true;
                             }
                         }
                         break;
+                        
 
                 }
+                return false;
             }
         }
         public void DeleteRate(string workername, int rate) {

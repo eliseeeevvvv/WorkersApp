@@ -151,13 +151,23 @@ namespace WorkersApp.GraphInterface_WPF_
 
                 if (int.TryParse(WorkerAgeTextBox.Text, out int age))
                 {
-                    await _crud.AddWorker(
+                    var a = await _crud.AddWorker(
                         WorkerNameTextBox.Text.Trim(),
                         WorkerTypeTextBox.Text.Trim(),
                         age,
                         WorkerDescTextBox.Text.Trim(),
                         selectedWp.Name
                     );
+                    if(a == false)
+                    {
+                        MessageBox.Show(
+                           "Возраст должен быть больше 0!",
+                           "Ошибка валидации",
+                           MessageBoxButton.OK,
+                           MessageBoxImage.Error
+
+                          ); ;
+                    }
 
                     WorkerNameTextBox.Clear();
                     WorkerTypeTextBox.Clear();

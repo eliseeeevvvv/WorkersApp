@@ -36,7 +36,7 @@ namespace WorkersApp.GraphInterface_WPF_
             if (!string.IsNullOrEmpty(val))
             {
                 _crud.UpdateWorker(_worker.Id, 1, val);
-                _worker.Name = val;
+                
                 RefreshDisplay();
             }
         }
@@ -47,8 +47,17 @@ namespace WorkersApp.GraphInterface_WPF_
         {
             if (int.TryParse(EditAgeInput.Text.Trim(), out int val))
             {
-                _crud.UpdateWorker(_worker.Id, 2, val);
-                _worker.Age = val;
+                var a = _crud.UpdateWorker(_worker.Id, 2, val);
+                if(a == false)
+                {
+                    MessageBox.Show(
+                           "Возраст должен быть больше 0!",
+                           "Ошибка валидации",
+                           MessageBoxButton.OK,
+                           MessageBoxImage.Error
+
+                          ); ;
+                }
                 RefreshDisplay();
             }
         }
@@ -59,7 +68,7 @@ namespace WorkersApp.GraphInterface_WPF_
         {
             string val = EditDescInput.Text.Trim();
             _crud.UpdateWorker(_worker.Id, 3, val);
-            _worker.Description = val;
+            
             RefreshDisplay();
         }
 
@@ -71,7 +80,7 @@ namespace WorkersApp.GraphInterface_WPF_
             if (!string.IsNullOrEmpty(val))
             {
                 _crud.UpdateWorker(_worker.Id, 4, val);
-                _worker.TypeOfWork = val;
+                
                 RefreshDisplay();
             }
         }

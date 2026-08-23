@@ -1,0 +1,167 @@
+﻿<Window x:Class="WorkersApp.GraphInterface_WPF_.EditWorkerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Редактирование сотрудника" Height="520" Width="450"
+        WindowStartupLocation="CenterOwner"
+        Background="#0F172A" FontFamily="Segoe UI" ResizeMode="NoResize">
+
+    <Window.Resources>
+        <!-- Поля ввода -->
+        <Style TargetType="TextBox">
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Foreground" Value="#F8FAFC"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="8,0"/>
+            <Setter Property="Background" Value="#0F172A"/>
+            <Setter Property="BorderBrush" Value="#334155"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="border" 
+                                Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}" 
+                                BorderThickness="{TemplateBinding BorderThickness}" 
+                                CornerRadius="6">
+                            <ScrollViewer x:Name="PART_ContentHost" Margin="2"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter TargetName="border" Property="BorderBrush" Value="#38BDF8"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Кнопки -->
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="#2563EB"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="6" 
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <TextBlock Text="Редактирование данных" 
+                   FontSize="20" FontWeight="Bold" Foreground="#F8FAFC" Margin="0,0,0,20"/>
+
+        <!-- Поля с карандашами -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="0,0,5,0">
+
+                <!-- 1. Имя (Operation 1) -->
+                <Border Background="#1E293B" CornerRadius="8" Padding="12" Margin="0,0,0,10">
+                    <StackPanel>
+                        <Grid>
+                            <StackPanel Orientation="Vertical">
+                                <TextBlock Text="Имя" FontSize="11" Foreground="#94A3B8"/>
+                                <TextBlock x:Name="NameTxt" FontSize="15" FontWeight="SemiBold" Foreground="#F8FAFC" Margin="0,2,0,0"/>
+                            </StackPanel>
+                            <Button Content="✏️" Click="EditName_Click" HorizontalAlignment="Right" VerticalAlignment="Center" Width="30" Height="30" Background="#334155"/>
+                        </Grid>
+
+                        <StackPanel x:Name="EditNamePanel" Visibility="Collapsed" Margin="0,8,0,0">
+                            <TextBox x:Name="EditNameInput" Margin="0,0,0,6"/>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                <Button Content="Сохранить" Click="SaveName_Click" Margin="0,0,6,0"/>
+                                <Button Content="Отмена" Click="CancelEdit_Click" Background="#475569"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- 2. Возраст (Operation 2) -->
+                <Border Background="#1E293B" CornerRadius="8" Padding="12" Margin="0,0,0,10">
+                    <StackPanel>
+                        <Grid>
+                            <StackPanel Orientation="Vertical">
+                                <TextBlock Text="Возраст" FontSize="11" Foreground="#94A3B8"/>
+                                <TextBlock x:Name="AgeTxt" FontSize="15" FontWeight="SemiBold" Foreground="#F8FAFC" Margin="0,2,0,0"/>
+                            </StackPanel>
+                            <Button Content="✏️" Click="EditAge_Click" HorizontalAlignment="Right" VerticalAlignment="Center" Width="30" Height="30" Background="#334155"/>
+                        </Grid>
+
+                        <StackPanel x:Name="EditAgePanel" Visibility="Collapsed" Margin="0,8,0,0">
+                            <TextBox x:Name="EditAgeInput" Margin="0,0,0,6"/>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                <Button Content="Сохранить" Click="SaveAge_Click" Margin="0,0,6,0"/>
+                                <Button Content="Отмена" Click="CancelEdit_Click" Background="#475569"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- 3. Должность (Operation 4) -->
+                <Border Background="#1E293B" CornerRadius="8" Padding="12" Margin="0,0,0,10">
+                    <StackPanel>
+                        <Grid>
+                            <StackPanel Orientation="Vertical">
+                                <TextBlock Text="Должность" FontSize="11" Foreground="#94A3B8"/>
+                                <TextBlock x:Name="TypeTxt" FontSize="15" FontWeight="SemiBold" Foreground="#F8FAFC" Margin="0,2,0,0"/>
+                            </StackPanel>
+                            <Button Content="✏️" Click="EditType_Click" HorizontalAlignment="Right" VerticalAlignment="Center" Width="30" Height="30" Background="#334155"/>
+                        </Grid>
+
+                        <StackPanel x:Name="EditTypePanel" Visibility="Collapsed" Margin="0,8,0,0">
+                            <TextBox x:Name="EditTypeInput" Margin="0,0,0,6"/>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                <Button Content="Сохранить" Click="SaveType_Click" Margin="0,0,6,0"/>
+                                <Button Content="Отмена" Click="CancelEdit_Click" Background="#475569"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- 4. Описание (Operation 3) -->
+                <Border Background="#1E293B" CornerRadius="8" Padding="12" Margin="0,0,0,10">
+                    <StackPanel>
+                        <Grid>
+                            <StackPanel Orientation="Vertical">
+                                <TextBlock Text="Описание" FontSize="11" Foreground="#94A3B8"/>
+                                <TextBlock x:Name="DescTxt" FontSize="14" Foreground="#CBD5E1" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                            </StackPanel>
+                            <Button Content="✏️" Click="EditDesc_Click" HorizontalAlignment="Right" VerticalAlignment="Center" Width="30" Height="30" Background="#334155"/>
+                        </Grid>
+
+                        <StackPanel x:Name="EditDescPanel" Visibility="Collapsed" Margin="0,8,0,0">
+                            <TextBox x:Name="EditDescInput" Margin="0,0,0,6" AcceptsReturn="True" Height="60"/>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                <Button Content="Сохранить" Click="SaveDesc_Click" Margin="0,0,6,0"/>
+                                <Button Content="Отмена" Click="CancelEdit_Click" Background="#475569"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Кнопка Закрыть -->
+        <Button Grid.Row="2" Content="Готово" Click="Close_Click" Background="#334155" HorizontalAlignment="Right" Margin="0,15,0,0"/>
+    </Grid>
+</Window>

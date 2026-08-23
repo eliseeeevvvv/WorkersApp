@@ -1,0 +1,101 @@
+﻿<Window x:Class="WorkersApp.GraphInterface_WPF_.WorkerRatingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="История и редактор оценок" Height="500" Width="480"
+        WindowStartupLocation="CenterOwner"
+        Background="#0F172A" FontFamily="Segoe UI"
+        SnapsToDevicePixels="True" UseLayoutRounding="True">
+
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="#2563EB"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#3B82F6"/>
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Foreground" Value="#F8FAFC"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="8,0"/>
+            <Setter Property="Background" Value="#0F172A"/>
+            <Setter Property="BorderBrush" Value="#334155"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="TitleTxt" Text="Оценки сотрудника" FontSize="18" FontWeight="Bold" Foreground="#F8FAFC" Margin="0,0,0,12"/>
+
+        <!-- Поиск -->
+        <TextBox x:Name="SearchRateTextBox" Grid.Row="1" Margin="0,0,0,12" 
+                 TextChanged="SearchRateTextBox_TextChanged"
+                 ToolTip="Поиск по отзыву/оценке"/>
+
+        <!-- Список оценок -->
+        <ListBox x:Name="RatingsListBox" Grid.Row="2" Background="#1E293B" BorderBrush="#334155" BorderThickness="1" 
+                 Margin="0,0,0,12" SelectionChanged="RatingsListBox_SelectionChanged">
+            <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem">
+                    <Setter Property="Padding" Value="10,8"/>
+                    <Setter Property="Margin" Value="2"/>
+                    <Setter Property="Foreground" Value="#CBD5E1"/>
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="ListBoxItem">
+                                <Border x:Name="bd" Background="Transparent" CornerRadius="4" Padding="{TemplateBinding Padding}">
+                                    <ContentPresenter/>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter TargetName="bd" Property="Background" Value="#2563EB"/>
+                                        <Setter Property="Foreground" Value="#FFFFFF"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </ListBox.ItemContainerStyle>
+        </ListBox>
+
+        <!-- Кнопки действий -->
+        <Grid Grid.Row="3">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <Button x:Name="DeleteRateBtn" Grid.Column="0" Content="Удалить выбранную" 
+                    Click="DeleteRate_Click" Background="#DC2626" BorderBrush="#EF4444" 
+                    IsEnabled="False" HorizontalAlignment="Left"/>
+
+            <Button Grid.Column="1" Content="Назад" Click="Close_Click" Width="80"/>
+        </Grid>
+    </Grid>
+</Window>

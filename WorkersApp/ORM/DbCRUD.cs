@@ -1,8 +1,9 @@
-﻿using System;
+﻿using Microsoft.EntityFrameworkCore;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using Microsoft.EntityFrameworkCore;
+using System.Windows;
 
 
 namespace WorkersApp.ORM
@@ -156,13 +157,24 @@ namespace WorkersApp.ORM
 
                 if (wk != null)
                 {
-
+                    if(age < 0) {
+                         MessageBox.Show(
+                           "Возраст должен быть больше 0!", 
+                           "Ошибка валидации",             
+                           MessageBoxButton.OK,            
+                           MessageBoxImage.Error           
+                                        
+                          ); ;
+                        return ;
+                    }
                     var worker = new Worker
                     {
+
                         Age = age,
                         Description = description,
                         Name = name,
                         TypeOfWork = typeOfWork
+
 
                     };
 
@@ -257,8 +269,23 @@ namespace WorkersApp.ORM
                             var worker = db.Workers.FirstOrDefault(w => w.Id==workerId);
                             if(worker != null)
                             {
-                                worker.Age = newAge;
-                                db.SaveChanges() ;
+                                if(newAge > 0)
+                                {
+                                    worker.Age = newAge;
+                                    db.SaveChanges();
+                                }
+                                else
+                                {
+                                    MessageBox.Show(
+                           "Возраст должен быть больше 0!",
+                           "Ошибка валидации",
+                           MessageBoxButton.OK,
+                           MessageBoxImage.Error
+
+                          ); ;
+                                    return;
+                                }
+                                
                             }
                         }
                         break;

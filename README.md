@@ -35,7 +35,7 @@
     "DefaultConnection": "Server=YourServer;Database=Workers;Trusted_Connection=True;TrustServerCertificate=True;"
   }
 }
-
+```
 An application for managing employees and workplaces.
 
 ## 🛠 Technologies
